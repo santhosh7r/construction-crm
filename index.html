@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — BuildTrack Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="sidebar-logo">
+        <div class="logo-icon"><i class="fas fa-hard-hat"></i></div>
+        <div class="logo-text">
+            <span class="brand">BuildTrack Pro</span>
+            <span class="tagline">Construction CRM</span>
+        </div>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="nav-section-label">Main Menu</div>
+        <a href="index.html" class="nav-link"><i class="fas fa-chart-squares"></i> Dashboard</a>
+        <a href="projects.html" class="nav-link"><i class="fas fa-building"></i> Projects</a>
+        <a href="resources.html" class="nav-link"><i class="fas fa-users"></i> Resources</a>
+        <a href="inventory.html" class="nav-link"><i class="fas fa-boxes-stacked"></i> Inventory</a>
+        <a href="finance.html" class="nav-link"><i class="fas fa-chart-line"></i> Finance</a>
+        <div class="nav-section-label" style="margin-top:12px">Management</div>
+        <a href="#" class="nav-link"><i class="fas fa-file-contract"></i> Contracts</a>
+        <a href="#" class="nav-link"><i class="fas fa-calendar-check"></i> Schedule</a>
+        <a href="#" class="nav-link"><i class="fas fa-shield-halved"></i> Safety & HSE</a>
+        <a href="#" class="nav-link"><i class="fas fa-gear"></i> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="user-info">
+            <div class="user-avatar">KA</div>
+            <div class="user-details">
+                <div class="name">Khalid Al Mansoori</div>
+                <div class="role">Project Director</div>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <div class="page-title">Dashboard</div>
+            <div class="breadcrumb">Overview of all active construction projects</div>
+        </div>
+        <div class="topbar-right">
+            <span class="topbar-date"><i class="fas fa-calendar" style="margin-right:6px;color:#1a8a7d"></i><span id="current-date"></span></span>
+            <button class="topbar-btn tooltip-wrap">
+                <i class="fas fa-magnifying-glass"></i>
+                <span class="tooltip">Search</span>
+            </button>
+            <button class="topbar-btn tooltip-wrap" style="position:relative">
+                <i class="fas fa-bell"></i>
+                <span class="badge-dot"></span>
+                <span class="tooltip">Notifications</span>
+            </button>
+            <button class="topbar-btn tooltip-wrap">
+                <i class="fas fa-circle-question"></i>
+                <span class="tooltip">Help</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+
+        <!-- STAT CARDS -->
+        <div class="stats-grid">
+            <div class="stat-card teal">
+                <div class="stat-icon teal"><i class="fas fa-building"></i></div>
+                <div class="stat-info">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Active Projects</div>
+                    <div class="stat-change up"><i class="fas fa-arrow-up"></i> 2 new this quarter</div>
+                </div>
+            </div>
+            <div class="stat-card blue">
+                <div class="stat-icon blue"><i class="fas fa-coins"></i></div>
+                <div class="stat-info">
+                    <div class="stat-value">AED 45.2M</div>
+                    <div class="stat-label">Total Budget</div>
+                    <div class="stat-change up"><i class="fas fa-arrow-up"></i> 8.4% vs last year</div>
+                </div>
+            </div>
+            <div class="stat-card orange">
+                <div class="stat-icon orange"><i class="fas fa-helmet-safety"></i></div>
+                <div class="stat-info">
+                    <div class="stat-value">384</div>
+                    <div class="stat-label">Workers On-Site</div>
+                    <div class="stat-change down"><i class="fas fa-arrow-down"></i> 12 on leave today</div>
+                </div>
+            </div>
+            <div class="stat-card purple">
+                <div class="stat-icon purple"><i class="fas fa-boxes-stacked"></i></div>
+                <div class="stat-info">
+                    <div class="stat-value">2,847</div>
+                    <div class="stat-label">Materials In-Stock</div>
+                    <div class="stat-change down" style="color:#dc2626"><i class="fas fa-exclamation-triangle"></i> 4 items low stock</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHARTS ROW -->
+        <div class="charts-grid">
+            <!-- Project Progress Chart -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-chart-bar"></i> Project Progress Overview</div>
+                    <a href="projects.html" class="card-action">View All <i class="fas fa-arrow-right" style="font-size:11px"></i></a>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="project-progress-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Budget Donut -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-chart-pie"></i> Budget Allocation</div>
+                    <a href="finance.html" class="card-action">Details</a>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="height:240px">
+                        <canvas id="budget-donut-chart"></canvas>
+                    </div>
+                    <div style="text-align:center;margin-top:12px">
+                        <div style="font-size:22px;font-weight:800;color:#1e293b">AED 45.2M</div>
+                        <div style="font-size:12px;color:#94a3b8;margin-top:2px">Total Portfolio Budget</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM GRID -->
+        <div class="bottom-grid">
+            <!-- Activity Feed -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-clock-rotate-left"></i> Recent Activity</div>
+                    <span class="card-action" style="cursor:default;color:#94a3b8;font-size:12px">Live Feed</span>
+                </div>
+                <div class="card-body" style="padding:16px 22px">
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <div class="activity-dot green"></div>
+                            <div class="activity-text">
+                                <strong>Al Wasl Sports Complex</strong> — Interior works <span>commenced on Level 2 & 3</span>
+                            </div>
+                            <span class="activity-time">2 min ago</span>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-dot blue"></div>
+                            <div class="activity-text">
+                                <strong>Invoice INV-2043</strong> — <span>AED 1.2M payment received from Al Wasl Municipality</span>
+                            </div>
+                            <span class="activity-time">1 hr ago</span>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-dot orange"></div>
+                            <div class="activity-text">
+                                <strong>Low Stock Alert</strong> — <span>Ready Mix Concrete M30 below minimum level</span>
+                            </div>
+                            <span class="activity-time">3 hrs ago</span>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-dot teal"></div>
+                            <div class="activity-text">
+                                <strong>Marina Heights Tower</strong> — <span>MEP Inspection scheduled for 15 Jun 2025</span>
+                            </div>
+                            <span class="activity-time">5 hrs ago</span>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-dot red"></div>
+                            <div class="activity-text">
+                                <strong>Equipment Alert</strong> — <span>Bulldozer BD-01 sent for unscheduled maintenance</span>
+                            </div>
+                            <span class="activity-time">Yesterday</span>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-dot blue"></div>
+                            <div class="activity-text">
+                                <strong>Creek District Waterfront</strong> — <span>Piling rig PR-01 mobilized to site</span>
+                            </div>
+                            <span class="activity-time">Yesterday</span>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-dot green"></div>
+                            <div class="activity-text">
+                                <strong>New Contractor</strong> — <span>Ghantoot Transport onboarded for earthworks</span>
+                            </div>
+                            <span class="activity-time">2 days ago</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Upcoming Deadlines -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-flag"></i> Upcoming Deadlines</div>
+                    <a href="projects.html" class="card-action">View All</a>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Milestone</th>
+                                <th>Date</th>
+                                <th>Days Left</th>
+                                <th>Priority</th>
+                            </tr>
+                        </thead>
+                        <tbody id="deadlines-tbody">
+                            <!-- Rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- KPI ROW -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px">
+            <div class="card" style="padding:20px">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+                    <span style="font-size:13px;color:#64748b;font-weight:600">On-Time Delivery</span>
+                    <i class="fas fa-truck" style="color:#1a8a7d"></i>
+                </div>
+                <div style="font-size:28px;font-weight:800;color:#1e293b">91.4%</div>
+                <div class="progress-bar-wrap" style="margin-top:10px">
+                    <div class="progress-bar-fill teal" style="width:91.4%"></div>
+                </div>
+            </div>
+            <div class="card" style="padding:20px">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+                    <span style="font-size:13px;color:#64748b;font-weight:600">Budget Utilization</span>
+                    <i class="fas fa-wallet" style="color:#3b82f6"></i>
+                </div>
+                <div style="font-size:28px;font-weight:800;color:#1e293b">67.2%</div>
+                <div class="progress-bar-wrap" style="margin-top:10px">
+                    <div class="progress-bar-fill blue" style="width:67.2%"></div>
+                </div>
+            </div>
+            <div class="card" style="padding:20px">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+                    <span style="font-size:13px;color:#64748b;font-weight:600">Safety Score</span>
+                    <i class="fas fa-shield-halved" style="color:#10b981"></i>
+                </div>
+                <div style="font-size:28px;font-weight:800;color:#1e293b">96.8%</div>
+                <div class="progress-bar-wrap" style="margin-top:10px">
+                    <div class="progress-bar-fill green" style="width:96.8%"></div>
+                </div>
+            </div>
+            <div class="card" style="padding:20px">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+                    <span style="font-size:13px;color:#64748b;font-weight:600">Client Satisfaction</span>
+                    <i class="fas fa-star" style="color:#f59e0b"></i>
+                </div>
+                <div style="font-size:28px;font-weight:800;color:#1e293b">4.7 / 5</div>
+                <div class="progress-bar-wrap" style="margin-top:10px">
+                    <div class="progress-bar-fill orange" style="width:94%"></div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /page-content -->
+</div><!-- /main-content -->
+
+<script src="app.js"></script>
+</body>
+</html>
